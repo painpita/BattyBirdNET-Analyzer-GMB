@@ -110,6 +110,29 @@ from data from xeno-canto, chirovox, animal sound library berlin, as well as ind
 If you have data, consider contacting me as the classifiers can only be as good as the data sets they are trained with.
 Help us reach the goal of at least 100  samples (3 second recordings) per species!
 
+#### Downloading the training data
+
+Datasets are too large for git, so `training_data/`, `test_data/`, the raw and
+generated Muscardinus folders, and the source archives are listed in
+`.gitignore` (only `training_data/LICENSE.txt` is tracked). To train, download
+a dataset and extract it so that each species folder sits directly under
+`training_data/` (e.g. `training_data/Myotis myotis_Greater mouse-eared bat/`).
+
+| Dataset | Download | License |
+| --- | --- | --- |
+| BattyBirdNET Bavaria bat training set (also covers UK and Nordic species; the species folders in `training_data/` match it) | https://cloud.h2887844.stratoserver.net/s/5LHQSC7SWqtHSMG | CC BY-NC-SA 4.0 |
+| BattyBirdNET USA-EAST bat training set | https://cloud.h2887844.stratoserver.net/s/YrEap2SAt8fRAzm | CC BY-NC-SA 4.0 |
+| NABat Machine Learning V1.0 training dataset (U.S. Geological Survey, North American bats) | https://doi.org/10.5066/P969TX8F | See the USGS data release |
+| BirdNET-Analyzer sample training set (birds, 48 kHz; useful only to check that training runs) | https://drive.google.com/file/d/16hgka5aJ4U69ane9RQn_quVmgjVY2AY5 | See BirdNET-Analyzer |
+
+Both BattyBirdNET sets ship without their noise files. The data used to train
+the BirdNET base model itself is not published as a single download.
+
+The Muscardinus recordings (`GMB-SequencesUsMuscardin-Quelfenec2023.zip`,
+`Compil_US_MuscardinPourDimitri.zip`) were supplied privately and are not
+publicly available. See `MUSCARDINUS_PREPROCESSING.md` and
+`MUSCARDINUS_COMPILATION_TRAINING.md` for how they are turned into training crops.
+
 ## Install
 You can follow the same procedure as for the BirdNET-Analyzer [see here](./README_BIRDNET_ANALYZER.adoc). Just remember to use this repository.
 

@@ -1,0 +1,13 @@
+# Dependencies for building the Windows bat-signal app.
+# Target interpreter: 64-bit Python 3.11 (make sure `python` resolves to 3.11
+# before running build_windows.bat: `python --version` should say 3.11.x).
+# TensorFlow 2.15 is the last release supporting Python 3.11 with numpy < 2.
+pyinstaller>=6.0
+tensorflow>=2.12,<2.16
+numpy<2.0
+librosa>=0.10.2
+soundfile
+resampy
+# Pillow drives the success.gif celebration: correct partial-frame compositing
+# (Tk's built-in GIF reader garbles it) plus smooth scaling.
+pillow

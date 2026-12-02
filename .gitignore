@@ -6,6 +6,23 @@ example/
 # Logs
 error_log.txt
 
+# Generated Muscardinus preprocessing output
+generated_muscardin_data/
+generated_muscardin_compilation/
+
+# Large datasets and archives (keep out of git; hundreds of MB to GB)
+Compil_US_MuscardinPourDimitri.zip
+GMB-SequencesUsMuscardin-Quelfenec2023.zip
+raw_muscardinus_data/
+raw_muscardinus_compilation/
+training_data/*
+!training_data/LICENSE.txt
+test_data/
+__MACOSX/
+
+# Training run outputs (embedding caches, splits, logs); the .tflite models stay tracked
+custom_models/*_run/
+
 # IDE/Editor settings
 .vscode/
 
@@ -44,6 +61,7 @@ MANIFEST
 *.manifest
 *.spec
 !BirdNET-Analyzer-full.spec
+!bat-signal.spec
 
 # Installer logs
 pip-log.txt

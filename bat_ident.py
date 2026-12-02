@@ -651,11 +651,18 @@ def check_result_type():
         cfg.RESULT_TYPE = "csv"
         print("Unknown output option. Using csv output.")
 
-if __name__ == "__main__":
+def main(argv=None):
+    """Run the analysis pipeline.
+
+    argv=None reads sys.argv (normal CLI use). Pass a list of strings to drive
+    it in-process (e.g. from bat_signal.py in a frozen build, where
+    shelling out to a separate python is not possible).
+    """
+    global args, parser  # add_parser_arguments() references `parser` as a module global
     freeze_support()  # Freeze support for executable
     parser = argparse.ArgumentParser(description="Analyze audio files with BattyBirdNET")
     add_parser_arguments()
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     set_paths()
     load_ebird_codes()
     set_custom_classifier()
@@ -701,3 +708,7 @@ if __name__ == "__main__":
                     print("Spectrum in progres for: " + f)
                     cmd = ['python3', "batchspec.py", f, f, args.noisered, script_dir]
                     subprocess.run(cmd)
+
+
+if __name__ == "__main__":
+    main()
